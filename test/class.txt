@@ -345,6 +345,71 @@ Template(
   )
 )
 
+# Promoted Property Attributes
+
+<?php
+
+class Service {
+  public function __construct(
+    #[Inject] public string $name,
+    #[Tagged("cache")] private readonly Cache $cache,
+    #[Optional] protected ?Logger $logger = null,
+    #[Ordered] readonly public Value $value,
+    #[ImplicitPublic] readonly Token $token
+  ) {}
+}
+
+==>
+
+Template(
+  TextInterpolation(PhpOpen),
+  ClassDeclaration(class,
+    Name,
+    DeclarationList(
+      MethodDeclaration(Visibility, function,
+        Name,
+        ParamList(
+          PropertyParameter(
+            Attributes(Attribute(Name)),
+            Visibility,
+            NamedType(Name),
+            VariableName
+          ),
+          PropertyParameter(
+            Attributes(Attribute(Name, ArgList(String))),
+            Visibility,
+            readonly,
+            NamedType(Name),
+            VariableName
+          ),
+          PropertyParameter(
+            Attributes(Attribute(Name)),
+            Visibility,
+            OptionalType(LogicOp, NamedType(Name)),
+            VariableName,
+            AssignOp,
+            null
+          ),
+          PropertyParameter(
+            Attributes(Attribute(Name)),
+            readonly,
+            Visibility,
+            NamedType(Name),
+            VariableName
+          ),
+          PropertyParameter(
+            Attributes(Attribute(Name)),
+            readonly,
+            NamedType(Name),
+            VariableName
+          )
+        ),
+        Block
+      )
+    )
+  )
+)
+
 # Class constant
 
 <?php

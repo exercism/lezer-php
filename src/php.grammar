@@ -238,9 +238,11 @@ parameter {
     Attributes* type? "&"? "..." VariableName
   } |
   PropertyParameter {
-    Visibility type? VariableName ("=" expression | PropertyHooks)?
+    Attributes* propertyModifier+ type? VariableName ("=" expression | PropertyHooks)?
   }
 }
+
+propertyModifier { Visibility | readonly }
 
 type[@isGroup=Type] {
   UnionType { type (!unionType LogicOp<"|"> type)+ } |
