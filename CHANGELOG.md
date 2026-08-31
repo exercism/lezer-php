@@ -1,3 +1,11 @@
+## 1.0.6 (2026-08-31)
+
+### Bug fixes
+
+Support `readonly` property parameters.
+
+Allow attributes on property parameters.
+
 ## 1.0.5 (2025-09-23)
 
 ### Bug fixes
