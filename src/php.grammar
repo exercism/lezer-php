@@ -81,7 +81,7 @@ statement[@isGroup=Statement] {
     (trailingStatement | ColonBlock endfor semicolon)
   } |
   ForeachStatement {
-    foreach ForSpec { "(" expression as (Pair { expression "=>" expression } | expression) ")" }
+    foreach ForSpec { "(" expression as (Pair { expression "=>" "&"? expression } | "&"? expression) ")" }
     (trailingStatement | ColonBlock endforeach semicolon)
   } |
   GotoStatement {
@@ -445,7 +445,7 @@ semicolon {
   enddeclare[@name=enddeclare], endfor[@name=endfor], endforeach[@name=endforeach],
   endif[@name=endif], endswitch[@name=endswitch], endwhile[@name=endwhile], enum[@name=enum],
   extends[@name=extends], final[@name=final], finally[@name=finally], fn[@name=fn], for[@name=for],
-  foreach[@name=foreach], from[@name=from], function[@name=function], global[@name=global],
+  foreach[@name=foreach], function[@name=function], global[@name=global],
   goto[@name=goto], if[@name=if], implements[@name=implements], include[@name=include],
   include_once[@name=include_once], instanceof[@name=LogicOp], insteadof[@name=insteadof],
   interface[@name=interface], list[@name=list], match[@name=match], namespace[@name=namespace],
@@ -459,8 +459,16 @@ semicolon {
 commaSep<content> { "" | content ("," content?)* }
 commaSep1<content> { content ("," content?)* }
 
-static[@dynamicPrecedence=1] { @extend[@name=static]<name, "static" | "STATIC"> }
-class { @extend[@name=class]<name, "class" | "CLASS"> }
+// These keywords can also be used as names (as in `Foo::class` or
+// `function from()`), so they extend the name token instead of
+// replacing it.
+@external extend {name} contextualKeywords from "./tokens" {
+  staticKeyword[@name=static], classKeyword[@name=class], fromKeyword[@name=from]
+}
+
+static[@dynamicPrecedence=1] { staticKeyword }
+class { classKeyword }
+from { fromKeyword }
 
 @external tokens expression from "./tokens" {
   castOpen[@name="("],

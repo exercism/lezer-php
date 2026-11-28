@@ -533,3 +533,27 @@ Template(TextInterpolation(PhpOpen),ClassDeclaration(
       PropertyHook(Name,ParamList(Parameter(NamedType(Name),VariableName)),Block(
         ExpressionStatement(AssignmentExpression(MemberExpression(VariableName,Name),AssignOp,CallExpression(Name,ArgList(                       VariableName)))),
         ExpressionStatement(AssignmentExpression(MemberExpression(VariableName,Name),AssignOp,Boolean)))))))))
+
+# Contextual keywords as function and method names
+
+<?php
+function from(DateTimeImmutable $date) {
+  yield from other();
+}
+
+class Size {
+  public static function from(int $n) {}
+}
+
+==>
+
+Template(
+  TextInterpolation(PhpOpen),
+  FunctionDefinition(function, Name,
+    ParamList(Parameter(NamedType(Name), VariableName)),
+    Block(ExpressionStatement(YieldExpression(yield, from, CallExpression(Name, ArgList))))),
+  ClassDeclaration(class, Name,
+    DeclarationList(
+      MethodDeclaration(Visibility, static, function, Name,
+        ParamList(Parameter(NamedType(Name), VariableName)),
+        Block))))
