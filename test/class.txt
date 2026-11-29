@@ -428,3 +428,21 @@ Template(
     ";"
   )
 )
+
+# Case-insensitive keywords
+
+<?php
+Class Position {
+  Public Static $count = 0;
+  PUBLIC FUNCTION name() { RETURN Static::CLASS; }
+}
+
+==>
+
+Template(
+  TextInterpolation(PhpOpen),
+  ClassDeclaration(class, Name,
+    DeclarationList(
+      PropertyDeclaration(Visibility, static, VariableDeclarator(VariableName, AssignOp, Integer)),
+      MethodDeclaration(Visibility, function, Name, ParamList,
+        Block(ReturnStatement(return, ScopedExpression(Name, ClassMemberName(Name))))))))

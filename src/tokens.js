@@ -2,11 +2,11 @@ import {ExternalTokenizer} from "@lezer/lr"
 import {
   abstract, and, array, as, Boolean, _break, _case, _catch, clone, _const, _continue,
   declare, _default, _do, echo, _else, elseif, enddeclare, endfor, endforeach, endif,
-  endswitch, endwhile, _enum, _extends, final, _finally, fn, _for, foreach, from,
+  endswitch, endwhile, _enum, _extends, final, _finally, fn, _for, foreach,
   _function, global, goto, _if, _implements, include, include_once, _instanceof,
   insteadof, _interface, list, match, namespace, _new, _null, or, print, readonly, _require, require_once,
   _return, _switch, _throw, trait, _try, unset, use, _var, Visibility,
-  _while, xor, _yield,
+  _while, xor, _yield, staticKeyword, classKeyword, fromKeyword,
 
   castOpen, eof, automaticSemicolon, HeredocString,
   interpolatedStringContent, EscapeSequence, afterInterpolation
@@ -44,7 +44,6 @@ const keywordMap = {
   fn,
   for: _for,
   foreach,
-  from,
   function: _function,
   global,
   goto,
@@ -84,6 +83,19 @@ const keywordMap = {
 
 export function keywords(name) {
   let found = keywordMap[name.toLowerCase()]
+  return found == null ? -1 : found
+}
+
+const contextualKeywordMap = {
+  static: staticKeyword,
+  class: classKeyword,
+  from: fromKeyword,
+  __proto__: null
+}
+
+// PHP keywords are case-insensitive, so `Class` and `STATIC` are keywords too.
+export function contextualKeywords(name) {
+  let found = contextualKeywordMap[name.toLowerCase()]
   return found == null ? -1 : found
 }
 

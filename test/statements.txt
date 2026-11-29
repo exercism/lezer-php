@@ -362,3 +362,20 @@ Template(
   )
 )
 
+
+# Foreach by reference
+
+<?php
+foreach ($lines as &$line) {}
+foreach ($map as $key => &$value) {}
+
+==>
+
+Template(
+  TextInterpolation(PhpOpen),
+  ForeachStatement(foreach,
+    ForSpec(VariableName, as, VariableName),
+    Block),
+  ForeachStatement(foreach,
+    ForSpec(VariableName, as, Pair(VariableName, VariableName)),
+    Block))

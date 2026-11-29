@@ -1,5 +1,12 @@
 # @lezer/php
 
+This is Exercism's fork of `@lezer/php`, published as
+`@exercism/lezer-php`. Our changes live on the `exercism` branch:
+
+- `from` can be used as a function or method name.
+- `foreach ($xs as &$x)` and `foreach ($xs as $k => &$x)` parse.
+- `class` and `static` are case-insensitive, like every other keyword.
+
 This is a PHP grammar for the
 [Lezer](https://lezer.codemirror.net/) parser system.
 
