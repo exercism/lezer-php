@@ -1,6 +1,6 @@
 {
   "name": "@exercism/lezer-php",
-  "version": "1.0.6",
+  "version": "1.0.0",
   "description": "Lezer-based PHP grammar, with fixes for Exercism",
   "main": "dist/index.cjs",
   "type": "module",
@@ -25,12 +25,25 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://code.haverbeke.berlin/lezer/php.git"
+    "url": "git+https://github.com/exercism/lezer-php.git"
   },
   "scripts": {
     "build": "lezer-generator src/php.grammar -o src/parser && rollup -c",
     "build-debug": "lezer-generator src/php.grammar --names -o src/parser && rollup -c",
     "prepare": "npm run build",
     "test": "mocha test/test-*.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "homepage": "https://github.com/exercism/lezer-php#readme",
+  "bugs": {
+    "url": "https://github.com/exercism/lezer-php/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
