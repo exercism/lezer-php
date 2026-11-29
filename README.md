@@ -1,13 +1,20 @@
-# @exercism/lezer-php
+# @lezer/php
 
-This is Exercism's fork of `@lezer/php`, published as
-`@exercism/lezer-php`. Our changes live on the `exercism` branch:
+## Exercism's fork
 
-- `from` can be used as a function or method name.
-- `foreach ($xs as &$x)` and `foreach ($xs as $k => &$x)` parse.
-- `class` and `static` are case-insensitive, like every other keyword.
+This is Exercism's fork of [@lezer/php](https://code.haverbeke.berlin/lezer/php).
+Exercism uses it, through `@exercism/codemirror-lang-php`, to parse the code in the PHP editor on [exercism.org](https://exercism.org).
+It is published on npm as `@exercism/lezer-php`.
+Our changes are on the `exercism` branch, and the `main` branch follows upstream.
+Below this section, the README is upstream's.
 
-## Install and use
+The fork parses these, which upstream reports as errors:
+
+- `from` used as a function or method name.
+- `foreach ($xs as &$x)` and `foreach ($xs as $k => &$x)`.
+- `class` and `static` in any case, like every other keyword.
+
+### Install and use
 
 To install it, run:
 
@@ -23,11 +30,16 @@ import {parser} from "@exercism/lezer-php"
 const tree = parser.parse("<?php echo 1;")
 ```
 
+### Building and testing
+
 To build and test it from a checkout, run `npm install` (which also builds the parser), then `npm test`.
 
-The upstream README follows.
+### Contributing
 
-## @lezer/php
+Contributions to this fork follow the Exercism [Code of Conduct](https://exercism.org/docs/using/legal/code-of-conduct).
+Please read about how to [contribute to Exercism](https://exercism.org/docs/building).
+
+---
 
 This is a PHP grammar for the
 [Lezer](https://lezer.codemirror.net/) parser system.
