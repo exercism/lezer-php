@@ -1,3 +1,9 @@
+## 1.0.0
+
+This is Exercism's first release of the package, published as
+`@exercism/lezer-php`. It parses `from` as a function or method name, `foreach`
+by reference, and mixed-case `class` and `static`.
+
 ## 1.0.6 (2026-08-31)
 
 ### Bug fixes
