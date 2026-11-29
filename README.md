@@ -15,7 +15,7 @@ To install it, run:
 npm install @exercism/lezer-php
 ```
 
-The package exports a Lezer `parser`. To use it in CodeMirror, install `@exercism/codemirror-lang-php`, which wraps it. To parse code directly:
+The package exports a Lezer `parser`. To use the parser in CodeMirror, install `@exercism/codemirror-lang-php`, which wraps the parser. To parse code directly:
 
 ```javascript
 import {parser} from "@exercism/lezer-php"
@@ -23,7 +23,7 @@ import {parser} from "@exercism/lezer-php"
 const tree = parser.parse("<?php echo 1;")
 ```
 
-To build and test it from a checkout, run `npm install` and then `npm test`. The install builds the parser.
+To build and test it from a checkout, run `npm install` (which also builds the parser), then `npm test`.
 
 The upstream README follows.
 
